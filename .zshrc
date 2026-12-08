@@ -89,16 +89,6 @@ alias vim="nvim"
 
 alias cheat="~/bin/chtfzf.sh"
 
-# pnpm
-export PNPM_HOME="$HOME/.local/share/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME/bin:"*) ;;
-  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-esac
-
-# Antigravity CLI
-export PATH="$HOME/.local/bin:$PATH"
-
 # Shell integrations
 eval "$(~/.local/bin/mise activate zsh)"
 eval "$(fzf --zsh)"
