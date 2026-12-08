@@ -2,7 +2,6 @@
 . "$HOME/.cargo/env"
 
 # Mise
-eval "$(~/.local/bin/mise activate zsh)"
+eval "$(~/.local/bin/mise activate zsh --shims)"
 
-# Spicetify
-export PATH=$PATH:/home/masshiro/.spicetify
+# Environment

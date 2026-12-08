@@ -11,6 +11,14 @@ set -euf -o pipefail
 CACHE_DIR="${HOME}/.local/share/chtfzf"
 openMode="bash"
 
+if command -v bat >/dev/null 2>&1; then
+    VIEWER="bat"
+elif command -v batcat >/dev/null 2>&1; then
+    VIEWER="batcat"
+else
+    VIEWER="cat"
+fi
+
 function main {
     # Read Command Line Arguments
     for i in "$@"; do
@@ -61,8 +69,8 @@ function getPath {
 function openSheet {
     if [[ "$1" == "" ]]; then exit; fi # Exit if empty string
     case "$openMode" in
-        tmux) tmux neww bash -c "curl -sg "cht.sh/$*" | batcat";;
-        bash) curl -sg "cht.sh/$*" | batcat ;;
+        tmux) tmux neww bash -c "curl -sg "cht.sh/$*" | $VIEWER";;
+        bash) curl -sg "cht.sh/$*" | $VIEWER ;;
         *) echo "Unknown openMode, set -t to use tmux, or no args to use bash directly"
     esac
 }
@@ -115,7 +123,7 @@ function cachePreview {
 
     # Exists in cache
     if [ -f "$CACHE_DIR/$*.sheet" ]; then
-        batcat "$CACHE_DIR/$*.sheet"
+        $VIEWER "$CACHE_DIR/$*.sheet"
         exit
     fi
 
